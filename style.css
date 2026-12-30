@@ -1,0 +1,279 @@
+:root {
+  --gemini-ui-overlay-opacity: 0.45;
+  --gemini-ui-overlay-backdrop: none;
+  --gemini-ui-glass-opacity: 0.68;
+  --gemini-ui-glass-bubble-opacity: 0.54;
+}
+
+/* ==========================================================================
+   1. Background media layer (Video / GIF / Image) & Overlay
+   ========================================================================== */
+html.gemini-bg-ui-enabled {
+  background: radial-gradient(circle at 20% 20%, #24143d 0%, #120d21 48%, #090712 100%) fixed !important;
+  color-scheme: dark;
+}
+
+#custom-gemini-bg-video,
+#custom-gemini-bg-img {
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100vh;
+  object-fit: cover;
+  z-index: -2;
+  pointer-events: none;
+  user-select: none;
+}
+
+#custom-gemini-overlay {
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100vh;
+  z-index: -1;
+  pointer-events: none;
+  user-select: none;
+  background: rgba(10, 6, 22, var(--gemini-ui-overlay-opacity));
+  backdrop-filter: var(--gemini-ui-overlay-backdrop);
+  -webkit-backdrop-filter: var(--gemini-ui-overlay-backdrop);
+  transition: background 0.15s ease;
+}
+
+html:not(.gemini-bg-ui-enabled) #custom-gemini-bg-video,
+html:not(.gemini-bg-ui-enabled) #custom-gemini-bg-img,
+html:not(.gemini-bg-ui-enabled) #custom-gemini-overlay,
+#custom-gemini-bg-video.is-hidden,
+#custom-gemini-bg-img.is-hidden {
+  display: none !important;
+}
+
+/* ==========================================================================
+   2. Transparent Gemini base containers (preserve layout & menus/dialogs)
+   ========================================================================== */
+html.gemini-bg-ui-enabled body,
+html.gemini-bg-ui-enabled bard-sidenav-container,
+html.gemini-bg-ui-enabled bard-sidenav-content,
+html.gemini-bg-ui-enabled chat-window,
+html.gemini-bg-ui-enabled main,
+html.gemini-bg-ui-enabled .chat-history,
+html.gemini-bg-ui-enabled .conversation-container,
+html.gemini-bg-ui-enabled chat-app,
+html.gemini-bg-ui-enabled .chat-window-content,
+html.gemini-bg-ui-enabled .input-area-container,
+html.gemini-bg-ui-enabled .bottom-gradient-container,
+html.gemini-bg-ui-enabled input-container,
+html.gemini-bg-ui-enabled .response-container-content {
+  background: transparent !important;
+  background-color: transparent !important;
+  background-image: none !important;
+}
+
+html.gemini-bg-ui-enabled body {
+  --gem-sys-color--surface: transparent;
+  --gem-sys-color--surface-container: rgba(24, 18, 40, var(--gemini-ui-glass-bubble-opacity));
+  --gem-sys-color--surface-container-low: rgba(20, 14, 34, var(--gemini-ui-glass-bubble-opacity));
+  --gem-sys-color--surface-container-high: rgba(28, 20, 48, var(--gemini-ui-glass-opacity));
+  --gem-sys-color--surface-bright: rgba(34, 24, 56, var(--gemini-ui-glass-opacity));
+}
+
+/* Remove opaque bottom fade masks behind composer */
+html.gemini-bg-ui-enabled chat-window::before,
+html.gemini-bg-ui-enabled chat-window::after,
+html.gemini-bg-ui-enabled input-container::before,
+html.gemini-bg-ui-enabled .input-area-container::before,
+html.gemini-bg-ui-enabled .chat-history-scroll-container::before,
+html.gemini-bg-ui-enabled .chat-history-scroll-container::after {
+  background: transparent !important;
+  background-image: none !important;
+  box-shadow: none !important;
+}
+
+/* Frosted sidebar */
+html.gemini-bg-ui-enabled bard-sidenav,
+html.gemini-bg-ui-enabled side-navigation-content,
+html.gemini-bg-ui-enabled .sidenav-with-history-container {
+  background: rgba(18, 13, 34, var(--gemini-ui-glass-bubble-opacity)) !important;
+  backdrop-filter: blur(10px) !important;
+  -webkit-backdrop-filter: blur(10px) !important;
+  border-right: 1px solid rgba(190, 140, 255, 0.2) !important;
+}
+
+/* Transparent top header bar */
+html.gemini-bg-ui-enabled top-bar-actions,
+html.gemini-bg-ui-enabled .boqOnegoogleliteOgbOneGoogleBar,
+html.gemini-bg-ui-enabled header {
+  background: transparent !important;
+  background-color: transparent !important;
+}
+
+/* Readable chat content */
+html.gemini-bg-ui-enabled message-content,
+html.gemini-bg-ui-enabled .conversation-turn {
+  color: #f3efff;
+}
+
+/* ==========================================================================
+   3. Glassmorphism chat bubbles (single clean layer) & prompt input box
+   ========================================================================== */
+html.gemini-bg-ui-enabled user-query,
+html.gemini-bg-ui-enabled .user-query-container,
+html.gemini-bg-ui-enabled user-query-content {
+  background: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
+  position: relative !important;
+  height: auto !important;
+}
+
+html.gemini-bg-ui-enabled .user-query-bubble-with-background {
+  background: rgba(28, 20, 48, var(--gemini-ui-glass-bubble-opacity)) !important;
+  background-color: rgba(28, 20, 48, var(--gemini-ui-glass-bubble-opacity)) !important;
+  backdrop-filter: blur(10px) !important;
+  -webkit-backdrop-filter: blur(10px) !important;
+  border: 1px solid rgba(190, 140, 255, 0.3) !important;
+  border-radius: 16px !important;
+  box-shadow: 0 4px 18px rgba(10, 4, 24, 0.28) !important;
+  padding: 12px 16px !important;
+  color: #f7f4ff !important;
+  box-sizing: border-box !important;
+  position: relative !important;
+  height: auto !important;
+  overflow: hidden !important;
+  max-width: 100% !important;
+}
+
+/* Strip nested box styles from inner elements inside the user prompt bubble */
+html.gemini-bg-ui-enabled .user-query-bubble-with-background .query-text,
+html.gemini-bg-ui-enabled .user-query-bubble-with-background .query-text-line,
+html.gemini-bg-ui-enabled .user-query-bubble-with-background .query-text p,
+html.gemini-bg-ui-enabled .user-query-bubble-with-background .query-text div,
+html.gemini-bg-ui-enabled .user-query-bubble-with-background .query-text span,
+html.gemini-bg-ui-enabled .user-query-bubble-with-background > p,
+html.gemini-bg-ui-enabled .user-query-bubble-with-background > div {
+  background: transparent !important;
+  background-color: transparent !important;
+  border: none !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+  padding: 0 !important;
+}
+
+/* Clip collapsed long prompts cleanly inside the bubble without breaking expand flow */
+html.gemini-bg-ui-enabled .user-query-bubble-with-background .query-text {
+  overflow: hidden !important;
+  height: auto !important;
+}
+
+html.gemini-bg-ui-enabled .user-query-bubble-with-background .query-text p {
+  margin: 0 !important;
+}
+
+/* Remove dark fade/gradient block behind the expand/collapse chevron button */
+html.gemini-bg-ui-enabled user-query::before,
+html.gemini-bg-ui-enabled user-query::after,
+html.gemini-bg-ui-enabled .user-query-container::before,
+html.gemini-bg-ui-enabled .user-query-container::after,
+html.gemini-bg-ui-enabled user-query-content::before,
+html.gemini-bg-ui-enabled user-query-content::after,
+html.gemini-bg-ui-enabled .user-query-bubble-with-background::before,
+html.gemini-bg-ui-enabled .user-query-bubble-with-background::after,
+html.gemini-bg-ui-enabled .user-query-bubble-with-background .query-text::before,
+html.gemini-bg-ui-enabled .user-query-bubble-with-background .query-text::after,
+html.gemini-bg-ui-enabled .user-query-bubble-with-background .query-text-line::before,
+html.gemini-bg-ui-enabled .user-query-bubble-with-background .query-text-line::after,
+html.gemini-bg-ui-enabled user-query .fade-overlay,
+html.gemini-bg-ui-enabled user-query .query-text-fade,
+html.gemini-bg-ui-enabled user-query .gradient-overlay,
+html.gemini-bg-ui-enabled user-query .expand-collapse-container,
+html.gemini-bg-ui-enabled user-query .expand-button-container,
+html.gemini-bg-ui-enabled user-query .collapse-button-container,
+html.gemini-bg-ui-enabled user-query .toggle-button-container,
+html.gemini-bg-ui-enabled user-query .query-text-collapse-button:not(button),
+html.gemini-bg-ui-enabled user-query .expand-collapse-button:not(button),
+html.gemini-bg-ui-enabled user-query [class*="fade"]:not(button),
+html.gemini-bg-ui-enabled user-query [class*="gradient"]:not(button),
+html.gemini-bg-ui-enabled user-query div:has(> button[aria-label*="mở rộng" i]):not(.user-query-bubble-with-background):not(.user-query-container),
+html.gemini-bg-ui-enabled user-query div:has(> button[aria-label*="thu gọn" i]):not(.user-query-bubble-with-background):not(.user-query-container),
+html.gemini-bg-ui-enabled user-query div:has(> button[aria-label*="expand" i]):not(.user-query-bubble-with-background):not(.user-query-container),
+html.gemini-bg-ui-enabled user-query div:has(> button[aria-label*="collapse" i]):not(.user-query-bubble-with-background):not(.user-query-container),
+html.gemini-bg-ui-enabled user-query div:has(> button[aria-label*="show more" i]):not(.user-query-bubble-with-background):not(.user-query-container),
+html.gemini-bg-ui-enabled user-query div:has(> button[aria-label*="show less" i]):not(.user-query-bubble-with-background):not(.user-query-container),
+html.gemini-bg-ui-enabled user-query div:has(> button[aria-label*="xem thêm" i]):not(.user-query-bubble-with-background):not(.user-query-container),
+html.gemini-bg-ui-enabled user-query div:has(> button[aria-label*="ẩn bớt" i]):not(.user-query-bubble-with-background):not(.user-query-container),
+html.gemini-bg-ui-enabled user-query .query-text-collapse-button::before,
+html.gemini-bg-ui-enabled user-query .query-text-collapse-button::after,
+html.gemini-bg-ui-enabled user-query .expand-collapse-button::before,
+html.gemini-bg-ui-enabled user-query .expand-collapse-button::after,
+html.gemini-bg-ui-enabled user-query button[aria-label*="mở rộng" i]::before,
+html.gemini-bg-ui-enabled user-query button[aria-label*="mở rộng" i]::after,
+html.gemini-bg-ui-enabled user-query button[aria-label*="thu gọn" i]::before,
+html.gemini-bg-ui-enabled user-query button[aria-label*="thu gọn" i]::after,
+html.gemini-bg-ui-enabled user-query button[aria-label*="expand" i]::before,
+html.gemini-bg-ui-enabled user-query button[aria-label*="expand" i]::after,
+html.gemini-bg-ui-enabled user-query button[aria-label*="collapse" i]::before,
+html.gemini-bg-ui-enabled user-query button[aria-label*="collapse" i]::after {
+  background: transparent !important;
+  background-color: transparent !important;
+  background-image: none !important;
+  box-shadow: none !important;
+}
+
+/* Keep bottom prompt composer above scrolled chat messages */
+html.gemini-bg-ui-enabled input-container,
+html.gemini-bg-ui-enabled .input-area-container,
+html.gemini-bg-ui-enabled input-area-v2,
+html.gemini-bg-ui-enabled .bottom-gradient-container {
+  position: relative;
+  z-index: 20 !important;
+}
+
+html.gemini-bg-ui-enabled .text-input-field,
+html.gemini-bg-ui-enabled input-area-v2 .input-area,
+html.gemini-bg-ui-enabled fieldset.input-area-container,
+html.gemini-bg-ui-enabled .input-box {
+  background: rgba(24, 18, 40, var(--gemini-ui-glass-opacity)) !important;
+  background-color: rgba(24, 18, 40, var(--gemini-ui-glass-opacity)) !important;
+  backdrop-filter: blur(12px) saturate(130%) !important;
+  -webkit-backdrop-filter: blur(12px) saturate(130%) !important;
+  border: 1px solid rgba(190, 140, 255, 0.35) !important;
+  border-radius: 16px !important;
+  box-shadow: 0 8px 32px rgba(10, 4, 24, 0.42), 0 0 22px rgba(165, 110, 255, 0.14) !important;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+html.gemini-bg-ui-enabled .text-input-field:focus-within,
+html.gemini-bg-ui-enabled input-area-v2 .input-area:focus-within,
+html.gemini-bg-ui-enabled fieldset.input-area-container:focus-within,
+html.gemini-bg-ui-enabled .input-box:focus-within {
+  border-color: rgba(206, 168, 255, 0.7) !important;
+  box-shadow:
+    0 10px 36px rgba(10, 4, 24, 0.5),
+    0 0 28px rgba(190, 140, 255, 0.28) !important;
+}
+
+/* Avoid double-stacked glass panels inside the prompt composer */
+html.gemini-bg-ui-enabled input-area-v2 .input-area .text-input-field,
+html.gemini-bg-ui-enabled fieldset.input-area-container .text-input-field,
+html.gemini-bg-ui-enabled .input-box .text-input-field,
+html.gemini-bg-ui-enabled .text-input-field .text-input-field_textarea-wrapper,
+html.gemini-bg-ui-enabled .text-input-field rich-textarea,
+html.gemini-bg-ui-enabled .text-input-field .ql-editor {
+  background: transparent !important;
+  background-color: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+}
+
+html.gemini-bg-ui-enabled .ql-editor,
+html.gemini-bg-ui-enabled rich-textarea textarea,
+html.gemini-bg-ui-enabled rich-textarea [contenteditable="true"] {
+  color: #f6f2ff !important;
+}
+
+html.gemini-bg-ui-enabled .ql-editor.ql-blank::before {
+  color: rgba(226, 210, 255, 0.65) !important;
+}

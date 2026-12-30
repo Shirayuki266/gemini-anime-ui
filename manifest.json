@@ -1,0 +1,46 @@
+{
+  "manifest_version": 3,
+  "name": "Gemini Live Background UI",
+  "version": "3.1.1",
+  "description": "Chèn hình nền động (Video/GIF) hoặc ảnh nền tĩnh phía sau Google Gemini — tự quét thư mục assets/ và quản lý kho IndexedDB.",
+  "permissions": [
+    "storage"
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "Gemini Live Background UI"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://gemini.google.com/*"
+      ],
+      "css": [
+        "style.css"
+      ],
+      "js": [
+        "content.js"
+      ],
+      "run_at": "document_start"
+    }
+  ],
+  "web_accessible_resources": [
+    {
+      "resources": [
+        "assets/*.mp4",
+        "assets/*.webm",
+        "assets/*.gif",
+        "assets/*.webp",
+        "assets/*.png",
+        "assets/*.jpg",
+        "assets/*.jpeg"
+      ],
+      "matches": [
+        "https://gemini.google.com/*"
+      ]
+    }
+  ]
+}

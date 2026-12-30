@@ -1,0 +1,15 @@
+# Rac he thong
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+.DS_Store
+*.tmp
+
+# Bo qua file media nang trong assets/
+assets/*.mp4
+assets/*.webm
+assets/*.gif
+assets/*.webp
+assets/*.png
+assets/*.jpg
+assets/*.jpeg

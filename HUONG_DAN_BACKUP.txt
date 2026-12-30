@@ -1,0 +1,20 @@
+HUONG DAN BACKUP & KHOI PHUC (GIT LOCAL - OFFLINE)
+==================================================
+
+1. Truoc khi chinh sua code (thoi quen an toan):
+   - Click dup file `backup-now.bat`.
+   - Nhap ghi chu ngan (vi du: "Truoc khi chinh CSS khung chat") roi bam Enter.
+   - Neu de trong va bam Enter, script tu dat ten: "Backup YYYY-MM-DD HH:MM".
+
+2. Khi muon quay lai ban cu (bi loi sau khi sua):
+   - Click dup file `restore-backup.bat`.
+   - Xem danh sach 10 moc backup gan nhat.
+   - Copy/dan ma commit (7 ky tu dau dong, vi du: a1b2c3d) roi bam Enter.
+   - Nhap `0` neu muon huy.
+   - Go `Y` de xac nhan khoi phuc.
+   - Sau khi khoi phuc xong, mo `chrome://extensions/` bam Reload (↻) va F5 trang Gemini.
+
+3. Luu y:
+   - File `.gitignore` da bo qua rac he thong (Thumbs.db, .DS_Store, *.tmp) va cac file video nang (`assets/*.mp4`, `assets/*.webm`).
+   - Do do backup/khoi phuc rat nhanh, nhe, va KHONG bao gio xoa video trong thu muc `assets/`.
+   - Toan bo lich su duoc luu offline trong thu muc an `.git` ngay tai thu muc du an nay.
